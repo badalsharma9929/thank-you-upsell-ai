@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THANKYOUBOOST</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark">TYB</div>
+          <div>
+            <strong>THANKYOUBOOST</strong>
+            <span>Post-purchase offers</span>
+          </div>
+        </div>
+        <nav>
+          <a class="nav-link active" href="#dashboard" data-section="dashboard">Analysis</a>
+          <a class="nav-link" href="#campaigns" data-section="campaigns">Campaigns</a>
+          <a class="nav-link" href="#products" data-section="products">Products</a>
+          <a class="nav-link" href="#analytics" data-section="analytics">Analytics</a>
+        </nav>
+        <div class="shop-card">
+          <span class="label">Store</span>
+          <strong id="shopName">Loading</strong>
+          <small id="shopDomain">Preparing workspace</small>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Analysis</p>
+            <h1>Understand the full offer journey.</h1>
+            <p class="topbar-copy">Product page bundles, post-purchase campaigns, and second-order revenue in one place.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="resetDemoButton">Reset data</button>
+            <button class="primary-button hidden" id="aiSuggestButton">AI Suggest Campaign</button>
+          </div>
+        </header>
+
+        <section class="section active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Total bundle revenue</span>
+              <strong id="metricRevenue">Rs 0</strong>
+              <small>bundle checkout + post-purchase</small>
+            </article>
+            <article class="metric">
+              <span>Bundle checkouts</span>
+              <strong id="metricPurchases">0</strong>
+              <small id="metricActive">0 active campaigns</small>
+            </article>
+            <article class="metric">
+              <span>Estimated profit</span>
+              <strong id="metricViews">0</strong>
+              <small id="metricRevenuePerView">from selected bundles</small>
+            </article>
+            <article class="metric">
+              <span>Conversion rate</span>
+              <strong id="metricClicks">0</strong>
+              <small id="metricCtr">0% click rate</small>
+            </article>
+          </div>
+
+          <div class="split-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>All campaigns</h2>
+                <span id="conversionRate">0% conversion</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Campaign</th>
+                      <th>Views</th>
+                      <th>Clicks</th>
+                      <th>Purchases</th>
+                      <th>Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="campaignPerformance"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Top performing campaign</h2>
+                <span>Today</span>
+              </div>
+              <div class="health-list" id="decisionBoard">
+                <div><b>Loading checks</b><span>Reading offer performance</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="campaigns">
+          <div class="workbench">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Create campaign</h2>
+                <span>Post-purchase offer</span>
+              </div>
+              <form id="campaignForm" class="form-grid">
+                <label>
+                  Campaign name
+                  <input name="name" value="Useful post-order add-on" />
+                </label>
+                <label>
+                  Trigger type
+                  <select name="triggerType" id="triggerTypeSelect">
+                    <option value="product">Specific product</option>
+                    <option value="collection">Collection</option>
+                    <option value="tag">Product tag</option>
+                    <option value="order_value">Order value</option>
+                  </select>
+                </label>
+                <label class="trigger-field" data-trigger-field="product">
+                  Trigger product
+                  <select name="triggerProduct" id="triggerProductSelect"></select>
+                </label>
+                <label class="trigger-field hidden" data-trigger-field="collection">
+                  Collection handle
+                  <input name="triggerCollection" value="sanatan" />
+                </label>
+                <label class="trigger-field hidden" data-trigger-field="tag">
+                  Product tag
+                  <input name="triggerTag" value="spiritual" />
+                </label>
+                <label class="trigger-field hidden" data-trigger-field="order_value">
+                  Minimum order value
+                  <input name="triggerOrderValue" type="number" value="2000" />
+                </label>
+                <label>
+                  Offer product
+                  <select name="offerProduct" id="offerProductSelect"></select>
+                </label>
+                <label>
+                  Discount type
+                  <select name="discountType" id="discountTypeSelect">
+                    <option value="percentage">Percentage off</option>
+                    <option value="fixed">Fixed amount off</option>
+                    <option value="free_shipping">Free shipping</option>
+                  </select>
+                </label>
+                <label>
+                  Discount value
+                  <input name="discountValue" type="number" min="0" max="80" value="20" />
+                </label>
+                <label>
+                  Destination
+                  <select name="destinationType">
+                    <option value="product">Product page</option>
+                    <option value="cart">Pre-filled cart</option>
+                    <option value="landing">Special landing page</option>
+                  </select>
+                </label>
+                <label>
+                  Countdown
+                  <select name="showTimer">
+                    <option value="true">Show timer</option>
+                    <option value="false">No timer</option>
+                  </select>
+                </label>
+                <label>
+                  Headline
+                  <input name="headline" value="A useful add-on for your order" />
+                </label>
+                <label>
+                  CTA
+                  <input name="cta" value="View Offer" />
+                </label>
+                <label class="wide">
+                  Description
+                  <textarea name="description">This product fits well with what the customer just bought and is available at a post-order price.</textarea>
+                </label>
+                <label class="wide">
+                  Urgency line
+                  <input name="urgency" value="Discount is linked to the completed order" />
+                </label>
+                <button class="primary-button wide" type="submit">Create Campaign</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Active campaigns</h2>
+                <span id="campaignCount">0 campaigns</span>
+              </div>
+              <div class="campaign-list" id="campaignList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="products">
+          <div class="store-layout">
+            <section class="panel product-browser">
+              <div class="panel-heading">
+                <h2>Home decor products</h2>
+                <span>Click any tile to open the product page</span>
+              </div>
+              <div class="product-choice-grid catalog-grid" id="productChoiceGrid"></div>
+            </section>
+
+            <section class="product-page-panel" id="productPagePanel">
+              <button class="ghost-button back-button" id="backToCatalogButton" type="button">Back to products</button>
+              <div class="product-detail-layout">
+                <div class="product-gallery">
+                  <img id="simProductImage" alt="" />
+                  <div class="gallery-thumbs" id="galleryThumbs"></div>
+                </div>
+                <div class="product-info">
+                  <span class="store-label" id="simProductCategory">Home Decor</span>
+                  <h2 id="simProductTitle">Product</h2>
+                  <p id="simProductDescription">Choose a product to preview details.</p>
+                  <div class="price-row">
+                    <strong id="simProductPrice">Rs 0</strong>
+                    <span id="simProductCompare" class="compare-price"></span>
+                    <span id="simProductMeta" class="muted-cell">Ready</span>
+                  </div>
+                  <div class="product-features" id="productFeatures"></div>
+                </div>
+              </div>
+
+              <section class="bundle-panel">
+                <div class="panel-heading tight">
+                  <h3>Bundle offer</h3>
+                  <span>Select add-ons and see savings</span>
+                </div>
+                <div id="bundleItems" class="bundle-items"></div>
+                <div id="bundleSummary" class="bundle-summary"></div>
+                <button class="primary-button wide bounce-button" id="buyBundleButton" type="button">Checkout Selected Bundle</button>
+              </section>
+
+              <section class="recommended-panel">
+                <div class="panel-heading tight">
+                  <h3>Recommended products</h3>
+                  <span>Based on category, price and product tags</span>
+                </div>
+                <div id="recommendedProducts" class="recommended-products product-recommendation-grid"></div>
+              </section>
+
+              <form id="previewForm" class="hidden">
+                <select name="productId" id="previewProductSelect"></select>
+                <input type="hidden" name="paymentType" value="prepaid" />
+                <input type="hidden" name="customerType" value="first_time" />
+                <input type="hidden" name="totalPrice" id="simOrderTotal" value="2499" />
+              </form>
+
+              <div class="checkout-result" id="checkoutResult" aria-live="polite">
+                Add a product bundle to cart to review the final price.
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="automation">
+          <div class="automation-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>AI campaign suggestion</h2>
+                <span>Ready to create</span>
+              </div>
+              <div id="aiSuggestion" class="ai-output">
+                Generate a recommendation that explains product fit, price fit, stock health, and margin quality in plain language.
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Product intelligence</h2>
+                <span>Catalog signals</span>
+              </div>
+              <div class="product-list" id="productList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section" id="analytics">
+          <div class="analytics-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Revenue intelligence</h2>
+                <span>Campaign contribution</span>
+              </div>
+              <div class="analytics-summary">
+                <article>
+                  <span>Total revenue</span>
+                  <strong id="analyticsRevenue">Rs 0</strong>
+                </article>
+                <article>
+                  <span>Average second order</span>
+                  <strong id="analyticsAov">Rs 0</strong>
+                </article>
+                <article>
+                  <span>Revenue per view</span>
+                  <strong id="analyticsRpv">Rs 0</strong>
+                </article>
+              </div>
+              <div class="bar-list" id="analyticsBars"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>Attribution events</h2>
+                <span>Latest activity</span>
+              </div>
+              <div class="event-filters" id="eventFilters">
+                <button class="active" data-filter="all" type="button">All</button>
+                <button data-filter="view" type="button">Views</button>
+                <button data-filter="click" type="button">Clicks</button>
+                <button data-filter="purchase" type="button">Purchases</button>
+              </div>
+              <div class="event-list" id="eventList"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

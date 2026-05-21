@@ -1,0 +1,29 @@
+{
+  "name": "thank-you-upsell-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-assisted Shopify upsell, bundle, and Thank You page automation prototype.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/rule-engine.test.js",
+    "deploy": "vercel deploy --prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/badalsharma9929/thank-you-upsell-ai.git"
+  },
+  "keywords": [
+    "shopify",
+    "upsell",
+    "cross-sell",
+    "ecommerce",
+    "ai-automation",
+    "vercel"
+  ],
+  "author": "Badal Sharma",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
